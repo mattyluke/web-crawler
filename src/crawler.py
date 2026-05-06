@@ -43,5 +43,3 @@ def crawl(root):
         json.dump(pages, f)
     
     return pages
-
-print(crawl(root))
