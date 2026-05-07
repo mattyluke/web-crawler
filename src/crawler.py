@@ -2,7 +2,6 @@ import requests
 from bs4 import BeautifulSoup
 from urllib.parse import urljoin
 import time
-import json
 
 root = 'https://quotes.toscrape.com'
 
@@ -15,6 +14,8 @@ def crawl(root):
     pages = {}
     to_visit = {root + '/'}
     visited = set()
+
+    count = 1
 
     while to_visit:
         page = to_visit.pop()
@@ -36,10 +37,10 @@ def crawl(root):
                 url = urljoin(root, href)
                 if url not in visited and url not in to_visit and url.startswith(root):
                     to_visit.add(url)
-                    print(href)
-        time.sleep(1)
+        print(f'...Visiting page {count}...')
+        count += 1
+        time.sleep(6)
 
-    with open('pages.json', 'w') as f:
-        json.dump(pages, f)
+    print('Crawling complete')
     
     return pages

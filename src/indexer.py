@@ -1,10 +1,4 @@
-import json
 import re
-
-def load_data():
-    with open('pages.json', 'r', encoding='utf-8') as file:
-        pages = json.load(file)
-    return pages
 
 def index(data):
     index = {}
@@ -19,5 +13,7 @@ def index(data):
                 index[word][url] = {'frequency': 0, 'positions': []}
             index[word][url]['frequency'] += 1
             index[word][url]['positions'].append(position)
+
+    print('Indexing complete')
     
     return index

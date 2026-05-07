@@ -1,18 +1,19 @@
-from indexer import index, load_data
-
 def index_print(index, word):
-    print(index[word])
+    try:
+        stats = index[word]
+    except KeyError:
+        print(f'No index for {word}')
+        return
+    print(stats)
 
 def index_find(index, words):
     url_sets = []
     for word in words:
-        url_sets.append(set(index[word].keys()))
+        try:
+            url_sets.append(set(index[word].keys()))
+        except KeyError:
+            print("No index contains all words")
+            return
 
     results = url_sets[0].intersection(*url_sets[1:])
-    
-    return results
-
-data = load_data()
-inverted_index = index(data)
-
-print(index_find(inverted_index, ['love', 'war']))
+    print(results)
